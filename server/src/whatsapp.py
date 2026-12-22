@@ -8,6 +8,8 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
 from selenium.common.exceptions import NoSuchElementException
 
+MESSAGE_BOX_LOCATOR = (By.CSS_SELECTOR, "[aria-placeholder='Type a message']")
+
 
 class WhatsApp(object):
     """
@@ -50,7 +52,7 @@ class WhatsApp(object):
         self.browser.get(link)
         self.wait_for_login()
         WebDriverWait(self.browser, 15).until(
-            EC.element_to_be_clickable((By.CSS_SELECTOR, "[aria-placeholder='Type a message']"))
+            EC.element_to_be_clickable(MESSAGE_BOX_LOCATOR)
         )
 
     def send_message(self, message, timeout=0.0):
@@ -59,8 +61,7 @@ class WhatsApp(object):
         """
         try:
             input_box = self.wait.until(
-                EC.presence_of_element_located(
-                    (By.XPATH, SEND_MESSAGE_BOX_XPATH))
+                EC.presence_of_element_located(MESSAGE_BOX_LOCATOR)
             )
             for line in message.split("\n"):
                 pyperclip.copy(line)
